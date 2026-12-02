@@ -21,6 +21,7 @@ my-dms-module/
 │   └── tests/welcome-card.test.ts
 ├── playground/
 │   ├── antelope.config.ts        # local module + DMS and its providers
+│   ├── design/theme.json         # the playground's design system, empty
 │   └── .env.example              # optional local overrides
 ├── compose.yaml                 # local MongoDB and Mailpit
 ├── oxlint.config.ts             # lint, oxfmt.config.ts formatting, knip.config.ts dead code
@@ -92,6 +93,12 @@ Mailpit captures emails locally, and its inbox listens on port 8025. If you do n
 `start()` registers the frontend after DMS connects. Its absolute `sourcePath` works both in this checkout and when the module is installed from a package. Backend watch mode compiles in place rather than removing the running `dist/` directory.
 
 Pages under `/modules/example/` are **platform-owner-only**. The initial administrator created by onboarding has this access. Use the DMS application and page APIs for pages meant for ordinary application users. Changing a role alone does not make module pages public.
+
+## Design system
+
+A module has no design system of its own: it renders in the colors, logo and fonts of the project that installs it. Use the semantic classes of the dashboard (`text-primary`, `bg-default`, `border-default`), as `WelcomeCard.vue` does, and never a color value.
+
+`playground/design/` is the playground's design system. It lies over the DMS design system and holds only what differs from it, so the template's `playground/design/theme.json` is empty and the dashboard shows the DMS defaults. The DMS design tools, `design_get` and `design_update`, read and write it. [Theming and branding](https://dms.antelopejs.com/docs/extending-the-dashboard/theming-and-branding) describes the files.
 
 ## Use it in another project
 
