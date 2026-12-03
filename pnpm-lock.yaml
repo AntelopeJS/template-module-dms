@@ -15,8 +15,8 @@ importers:
         specifier: '>=0.5.4 <0.6.0'
         version: 0.5.4
       '@antelopejs/interface-dms':
-        specifier: '>=0.17.5 <0.18.0'
-        version: 0.17.5(9919c39a3518a65e82fc71f9d0035464)
+        specifier: '>=0.17.6 <0.18.0'
+        version: 0.17.6(9919c39a3518a65e82fc71f9d0035464)
     devDependencies:
       '@antelopejs/core':
         specifier: '>=1.24.9 <1.25.0'
@@ -137,8 +137,8 @@ packages:
     peerDependencies:
       '@antelopejs/interface-core': '>=0.5.2 <0.6.0'
 
-  '@antelopejs/interface-dms@0.17.5':
-    resolution: {integrity: sha512-5C0HRIeeLykQMmaoXLobiofJ0cc7qlpTX38IOTXX/0GdFDXBnSQpFFIN58KN3wZVXw79/Z57Nlqhw6+fzXR/JA==}
+  '@antelopejs/interface-dms@0.17.6':
+    resolution: {integrity: sha512-i4+FCamCqASE9VAlvpsvPR5SbSXzdOQqGsrm5Da7+pfvvXGAIIB6gm3J84jLtpAgAPgp1L4ca6F4TaaJjpcS1w==}
     peerDependencies:
       '@antelopejs/interface-api': '>=0.3.5 <0.4.0'
       '@antelopejs/interface-api-util': '>=0.3.3 <0.4.0'
@@ -2067,7 +2067,7 @@ snapshots:
       '@antelopejs/interface-data-api': 0.8.2(@antelopejs/interface-api-util@0.3.3(@antelopejs/interface-api@0.3.5(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-api@0.3.5(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-database-decorators@0.5.4(@antelopejs/interface-api@0.3.5(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-database@0.4.3(@antelopejs/interface-core@0.5.4)))(@antelopejs/interface-database@0.4.3(@antelopejs/interface-core@0.5.4))
       '@antelopejs/interface-database': 0.4.3(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-database-decorators': 0.5.4(@antelopejs/interface-api@0.3.5(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-database@0.4.3(@antelopejs/interface-core@0.5.4))
-      '@antelopejs/interface-dms': 0.17.5(9919c39a3518a65e82fc71f9d0035464)
+      '@antelopejs/interface-dms': 0.17.6(9919c39a3518a65e82fc71f9d0035464)
       '@antelopejs/interface-dms-builder': 0.6.4(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-email': 0.2.1(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-file-storage': 0.1.9(@antelopejs/interface-core@0.5.4)
@@ -2153,7 +2153,7 @@ snapshots:
     dependencies:
       '@antelopejs/interface-core': 0.5.4
 
-  '@antelopejs/interface-dms@0.17.5(9919c39a3518a65e82fc71f9d0035464)':
+  '@antelopejs/interface-dms@0.17.6(9919c39a3518a65e82fc71f9d0035464)':
     dependencies:
       '@antelopejs/interface-api': 0.3.5(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-api-util': 0.3.3(@antelopejs/interface-api@0.3.5(@antelopejs/interface-core@0.5.4))(@antelopejs/interface-core@0.5.4)
