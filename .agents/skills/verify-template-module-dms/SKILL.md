@@ -17,7 +17,7 @@ Once per checkout: use the Node major of `.nvmrc` (24), run `corepack enable` fo
 | --- | --- |
 | Any `.ts` file outside `frontend-vue/` | `pnpm exec oxlint <files>` and `pnpm exec oxfmt --check <files>`. |
 | Backend source in `src/`, or `playground/` | `pnpm run typecheck`. It checks `src/` and `playground/` in about 3 s, so run it whole. |
-| A page, a `CustomComponent`, or `src/frontend-module.ts` | `pnpm --dir frontend-vue lint`. Its last step checks every `CustomComponent` name against the frontend's registration. |
+| A page, a `CustomComponent`, or `src/frontend-module.ts` | `pnpm run lint`. It runs oxlint, the design-system lint `lint:design`, and the frontend's lint. The last step checks every `CustomComponent` name against the frontend's registration. |
 | A `.vue` or `.ts` file in `frontend-vue/` | `pnpm --dir frontend-vue exec eslint <files>` and `pnpm --dir frontend-vue exec prettier --check <files>`, with the paths relative to `frontend-vue/`. |
 | Frontend behaviour | `pnpm --dir frontend-vue exec vitest run tests/<file>.test.ts --maxWorkers=4`. |
 | A frontend dependency, `dms.frontend.ts` or the `engines` range | `pnpm frontend:verify`. It builds and type-checks the frontend against the installed DMS in about 30 s, with no backend. |

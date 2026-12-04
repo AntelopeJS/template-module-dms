@@ -12,7 +12,9 @@ Module pages require platform-owner access.
 
 ## Design system
 
-Change a color, font, radius, spacing or shadow in `playground/design/` or with the DMS `design_*` tools. Never change one with a class, `app.config.ts` or a stylesheet.
+A module has no design system of its own. Its UI renders in the design system of the project that installs it, so build it from that design system's tokens and atoms. A semantic class such as `text-primary` is a token. Never give the module a color, font, radius, spacing or shadow of its own through a class, `app.config.ts` or a stylesheet. `pnpm run lint:design` reports a hard color or an off-scale size in `frontend-vue/`.
+
+`playground/design/` themes only the local playground, and the package does not publish it. The DMS `design_*` tools read and write it.
 
 ## Checks
 
