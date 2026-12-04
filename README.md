@@ -96,9 +96,9 @@ Pages under `/modules/example/` are **platform-owner-only**. The initial adminis
 
 ## Design system
 
-A module has no design system of its own: it renders in the colors, logo and fonts of the project that installs it. Use the semantic classes of the dashboard (`text-primary`, `bg-default`, `border-default`), as `WelcomeCard.vue` does, and never a color value.
+A module has no design system of its own. It renders in the colors, logo and fonts of the project that installs it. Use the dashboard's semantic classes, such as `text-primary`, `bg-default` and `border-default`, as `WelcomeCard.vue` does. Never write a color value. `pnpm run lint:design` reports a hard color or an off-scale size in `frontend-vue/`.
 
-`playground/design/` is the playground's design system. It lies over the DMS design system and holds only what differs from it, so the template's `playground/design/theme.json` is empty and the dashboard shows the DMS defaults. The DMS design tools, `design_get` and `design_update`, read and write it. [Theming and branding](https://dms.antelopejs.com/docs/extending-the-dashboard/theming-and-branding) describes the files.
+`playground/design/` is the playground's design system. It overrides the DMS design system and holds only the values that differ from it. The template's `playground/design/theme.json` is empty, so the dashboard shows the DMS defaults. The DMS design tools, `design_get` and `design_update`, read and write `playground/design/`. [Theming and branding](https://dms.antelopejs.com/docs/extending-the-dashboard/theming-and-branding) describes its files.
 
 ## Use it in another project
 
