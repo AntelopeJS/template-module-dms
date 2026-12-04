@@ -10,6 +10,10 @@ A reusable AntelopeJS DMS module built from the `template-module-dms` template. 
 
 Module pages require platform-owner access.
 
+## Design system
+
+Change a colour, font, radius, spacing or shadow in `playground/design/` or with the DMS `design_*` tools. Never change one with a class, `app.config.ts` or a stylesheet.
+
 ## Checks
 
 Finish every change with `pnpm run checks`: typecheck, lint (oxlint and the frontend's ESLint and Prettier), format, knip, `pnpm test` (the frontend's Vitest suite), size and sync, printing only what failed.
