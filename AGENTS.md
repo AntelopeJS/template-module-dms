@@ -12,7 +12,7 @@ Module pages require platform-owner access.
 
 ## Design system
 
-Change a colour, font, radius, spacing or shadow in `playground/design/` or with the DMS `design_*` tools. Never change one with a class, `app.config.ts` or a stylesheet.
+Change a color, font, radius, spacing or shadow in `playground/design/` or with the DMS `design_*` tools. Never change one with a class, `app.config.ts` or a stylesheet.
 
 ## Checks
 
