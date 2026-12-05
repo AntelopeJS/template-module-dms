@@ -17,12 +17,13 @@ Once per checkout: use the Node major of `.nvmrc` (24), run `corepack enable` fo
 | --- | --- |
 | Any `.ts` file outside `frontend-vue/` | `pnpm exec oxlint <files>` and `pnpm exec oxfmt --check <files>`. |
 | Backend source in `src/`, or `playground/` | `pnpm run typecheck`. It checks `src/` and `playground/` in about 3 s, so run it whole. |
-| A page, a `CustomComponent`, or `src/frontend-module.ts` | `pnpm --dir frontend-vue lint`. Its last step checks every `CustomComponent` name against the frontend's registration. |
+| A page, a `CustomComponent`, or `src/frontend-module.ts` | `pnpm run lint`. It runs oxlint, the design-system lint `lint:design`, and the frontend's lint. The last step checks every `CustomComponent` name against the frontend's registration. |
 | A `.vue` or `.ts` file in `frontend-vue/` | `pnpm --dir frontend-vue exec eslint <files>` and `pnpm --dir frontend-vue exec prettier --check <files>`, with the paths relative to `frontend-vue/`. |
 | Frontend behaviour | `pnpm --dir frontend-vue exec vitest run tests/<file>.test.ts --maxWorkers=4`. |
 | A frontend dependency, `dms.frontend.ts` or the `engines` range | `pnpm frontend:verify`. It builds and type-checks the frontend against the installed DMS in about 30 s, with no backend. |
 | A template test in `.github/scripts/template/` | `pnpm exec tsc -p .github/scripts/template`, then `node --test --test-concurrency=4 .github/scripts/template/<file>.test.ts`. Each file runs `ajs module init` and installs the new module from the registry, so it needs the network and takes about 20 s. |
 | `README.md`, `AGENTS.md` or another Markdown file | `pnpm exec oxfmt --check <files>`. A command the README names must be a `package.json` script: `docs.test.ts` checks it. |
+| A file under `playground/design/` | Nothing locally: oxfmt skips it and no CI job compiles it. The DMS package reads it when the dashboard starts, so check it with `pnpm frontend:dev`. |
 | A lint directive, `@ts-expect-error` or `SAFETY:` comment | `pnpm run suppressions`. After you remove one, run `pnpm run suppressions:update` and commit `guardrails.suppressions.json`. |
 | A file `antelopejs-sync` writes (`ci.yml`, the Guardrails block of `AGENTS.md`, the preset configs, the `technical-writing` and `unslop` skills) | Nothing by hand. Bump `@antelopejs/tooling-configs`, run `pnpm run sync`, then `pnpm run sync:check`. |
 
