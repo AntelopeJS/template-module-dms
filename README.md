@@ -70,7 +70,7 @@ Mailpit captures emails locally, and its inbox listens on port 8025. If you do n
 | --- | --- |
 | `pnpm services:up` | Starts MongoDB and Mailpit with Docker Compose |
 | `pnpm services:down` | Stops the containers without deleting the database volume |
-| `pnpm dev` | Builds the local module and runs the backend in watch mode |
+| `pnpm dev` | Builds the local module, runs the backend in watch mode and syncs the skills of the installed DMS modules |
 | `pnpm frontend:dev` | Starts the Vue dashboard with hot reload |
 | `pnpm frontend:build` | Builds the production dashboard into `playground/.dms-frontend/` from the playground's configuration, without a backend |
 | `pnpm frontend:verify` | Builds and type-checks the frontend against the installed DMS, without starting a backend |

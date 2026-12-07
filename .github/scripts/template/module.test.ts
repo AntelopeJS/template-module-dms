@@ -4,6 +4,7 @@ import { test } from "node:test";
 import {
   builtModule,
   createModule,
+  installedModule,
   readModuleFile,
   scripts,
   succeed,
@@ -92,6 +93,47 @@ await test("scaffold-shape", async () => {
       pattern,
       `${file} holds ${pattern}`,
     );
+});
+
+await test("skills-sync", async () => {
+  const module = await installedModule();
+  const manifest = readModuleFile(module, "package.json") ?? "";
+  assert.match(
+    manifest,
+    /"postinstall":\s*"agent-skills sync"/,
+    "pnpm install syncs the package skills",
+  );
+  assert.match(
+    manifest,
+    /"@antelopejs\/agent-skills":/,
+    "the sync command is a devDependency",
+  );
+  assert.match(
+    manifest,
+    /"dev":\s*"node scripts\/dev\.mjs"/,
+    "dev runs the wrapper that syncs the runtime modules' skills",
+  );
+  assert.match(
+    readModuleFile(module, "scripts/dev.mjs") ?? "",
+    /agent-skills\.mjs/,
+    "the dev wrapper runs agent-skills sync after the modules install",
+  );
+  const settings = readModuleFile(module, ".claude/settings.json") ?? "";
+  assert.match(
+    settings,
+    /"repo":\s*"AntelopeJS\/agent-skills"/,
+    "Claude Code knows the AntelopeJS marketplace",
+  );
+  assert.match(
+    settings,
+    /"antelopejs@antelopejs":\s*true/,
+    "Claude Code enables the AntelopeJS plugin",
+  );
+  assert.notEqual(
+    readModuleFile(module, ".claude/skills/dms--dms/SKILL.md"),
+    undefined,
+    "a created module has the dms skill after install",
+  );
 });
 
 await test("module-build", async () => {

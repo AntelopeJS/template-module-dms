@@ -21,17 +21,18 @@
   "scripts": {
     "services:up": "docker compose up -d",
     "services:down": "docker compose down",
-    "dev": "ajs project dev -p playground -w",
+    "dev": "node scripts/dev.mjs",
     "frontend:dev": "cd playground && ajs dms dev",
     "frontend:build": "pnpm build && cd playground && ajs dms build",
     "frontend:verify": "ajs dms verify-source",
     "build": "rimraf dist && tsc",
-    "typecheck": "tsc --noEmit && tsc -p playground",
+    "typecheck": "tsc --noEmit && tsc -p playground && tsc -p scripts",
     "lint": "oxlint && pnpm run lint:design && pnpm run lint:suppressions && pnpm --dir frontend-vue lint",
     "lint:design": "pnpm --dir frontend-vue exec eslint .",
     "lint:suppressions": "pnpm --dir frontend-vue exec dms-no-suppressions",
     "format": "oxfmt . && pnpm --dir frontend-vue format",
     "test": "pnpm --dir frontend-vue test",
+    "postinstall": "agent-skills sync",
     "prepack": "pnpm build",
     "checks": "antelopejs-checks",
     "size": "antelopejs-check-size",
@@ -48,6 +49,7 @@
     "@antelopejs/interface-dms": "0.17.8-next.1323.gb7fb007"
   },
   "devDependencies": {
+    "@antelopejs/agent-skills": "0.11.3-next.142.gc98089b",
     "@antelopejs/core": ">=1.25.0 <1.26.0",
     "@antelopejs/dms": "0.25.11-next.1323.gb7fb007",
     "@antelopejs/dms-eslint-plugin": "0.0.1-next.1323.gb7fb007",
