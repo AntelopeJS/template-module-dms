@@ -107,6 +107,16 @@ await test("skills-sync", async () => {
     /"@antelopejs\/agent-skills":/,
     "the sync command is a devDependency",
   );
+  assert.match(
+    manifest,
+    /"dev":\s*"node scripts\/dev\.mjs"/,
+    "dev runs the wrapper that syncs the runtime modules' skills",
+  );
+  assert.match(
+    readModuleFile(module, "scripts/dev.mjs") ?? "",
+    /agent-skills\.mjs/,
+    "the dev wrapper runs agent-skills sync after the modules install",
+  );
   const settings = readModuleFile(module, ".claude/settings.json") ?? "";
   assert.match(
     settings,
