@@ -33,6 +33,7 @@ const PROMISED_FILES = [
   "frontend-vue/tests/welcome-card.test.ts",
   "playground/antelope.config.ts",
   "playground/.env.example",
+  "playground/design/theme.json",
   "compose.yaml",
   ".nvmrc",
 ];
