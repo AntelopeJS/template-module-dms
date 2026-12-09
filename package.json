@@ -41,23 +41,24 @@
     "format:check": "oxfmt --check .",
     "knip": "knip",
     "suppressions": "antelopejs-suppressions",
-    "suppressions:update": "antelopejs-suppressions --update"
+    "suppressions:update": "antelopejs-suppressions --update",
+    "ci:gates": "npx -y --loglevel=error github:AntelopeJS/.github#v2 docs skills extra module-locks secrets"
   },
   "dependencies": {
-    "@antelopejs/interface-api": ">=0.3.6 <0.4.0",
-    "@antelopejs/interface-core": ">=0.5.4 <0.6.0",
-    "@antelopejs/interface-dms": ">=0.18.0 <0.19.0"
+    "@antelopejs/interface-api": "~0.3.6",
+    "@antelopejs/interface-core": "~0.5.4",
+    "@antelopejs/interface-dms": "~0.18.0"
   },
   "devDependencies": {
-    "@antelopejs/agent-skills": ">=0.11.3 <0.12.0",
-    "@antelopejs/core": ">=1.25.0 <1.26.0",
-    "@antelopejs/dms": ">=0.26.0 <0.27.0",
-    "@antelopejs/dms-eslint-plugin": ">=0.0.1 <0.1.0",
-    "@antelopejs/dms-frontend": ">=0.11.19 <0.12.0",
-    "@antelopejs/interface-data-api": ">=0.8.4 <0.9.0",
-    "@antelopejs/interface-database": ">=0.4.6 <0.5.0",
-    "@antelopejs/interface-database-decorators": ">=0.5.5 <0.6.0",
-    "@antelopejs/tooling-configs": ">=0.10.15 <0.11.0",
+    "@antelopejs/agent-skills": "~0.11.3",
+    "@antelopejs/core": "~1.25.0",
+    "@antelopejs/dms": "~0.26.0",
+    "@antelopejs/dms-eslint-plugin": "~0.0.1",
+    "@antelopejs/dms-frontend": "~0.11.19",
+    "@antelopejs/interface-data-api": "~0.8.4",
+    "@antelopejs/interface-database": "~0.4.6",
+    "@antelopejs/interface-database-decorators": "~0.5.5",
+    "@antelopejs/tooling-configs": "~0.10.15",
     "@types/node": "^24.19.4",
     "dotenv": "^17.4.2",
     "knip": "^6.46.1",
