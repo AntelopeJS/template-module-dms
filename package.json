@@ -10,6 +10,7 @@
   "files": [
     "dist",
     "!dist/.tsbuildinfo",
+    "!dist/test",
     "frontend-vue/dms.frontend.ts",
     "frontend-vue/app",
     "frontend-vue/package.json",
@@ -32,6 +33,7 @@
     "lint:suppressions": "pnpm --dir frontend-vue exec dms-no-suppressions",
     "format": "oxfmt . && pnpm --dir frontend-vue format",
     "test": "pnpm --dir frontend-vue test",
+    "test:integration": "pnpm build && ajs module test . --timeout 30000",
     "postinstall": "agent-skills sync",
     "prepack": "pnpm build",
     "checks": "antelopejs-checks",
@@ -59,9 +61,12 @@
     "@antelopejs/interface-database": "~0.4.6",
     "@antelopejs/interface-database-decorators": "~0.5.5",
     "@antelopejs/tooling-configs": "~0.11.1",
+    "@types/mocha": "^10.0.10",
     "@types/node": "^24.19.4",
+    "@types/semver": "^7.8.0",
     "dotenv": "^17.4.2",
     "knip": "^6.46.1",
+    "mongodb-memory-server-core": "^11.5.0",
     "oxfmt": "^0.81.0",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "^7.0.2007",
@@ -78,7 +83,8 @@
     ]
   },
   "antelopeJs": {
-    "baseUrl": "dist"
+    "baseUrl": "dist",
+    "test": "src/test/harness.ts"
   },
   "dmsFrontend": "dist/frontend-module.js"
 }
