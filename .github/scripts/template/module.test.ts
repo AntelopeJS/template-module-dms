@@ -130,7 +130,7 @@ await test("skills-sync", async () => {
     "Claude Code enables the AntelopeJS plugin",
   );
   assert.notEqual(
-    readModuleFile(module, ".claude/skills/dms--dms/SKILL.md"),
+    readModuleFile(module, ".claude/skills/dms/SKILL.md"),
     undefined,
     "a created module has the dms skill after install",
   );
