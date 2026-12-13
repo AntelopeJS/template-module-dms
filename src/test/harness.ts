@@ -21,7 +21,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/dms",
-        version: "0.28.0",
+        version: "0.30.0",
       },
       config: {
         clientBaseUrl: `http://127.0.0.1:${API_PORT}`,
