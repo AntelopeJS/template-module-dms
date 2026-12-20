@@ -8,13 +8,15 @@ defineProps<Props>()
 </script>
 
 <template>
-	<section class="border-default bg-default rounded-xl border p-6 sm:p-8">
+	<section class="border-default bg-default border-thin rounded-xl p-6 sm:p-8">
 		<p class="text-primary mb-3 text-sm font-medium">Backend → Vue</p>
 		<h2 class="text-highlighted text-2xl font-semibold tracking-tight">
 			{{ title }}
 		</h2>
 		<p class="text-muted mt-2 max-w-2xl">{{ message }}</p>
-		<dl class="border-default mt-8 grid gap-6 border-t pt-6 md:grid-cols-2">
+		<dl
+			class="border-default border-t-thin mt-8 grid gap-6 pt-6 md:grid-cols-2"
+		>
 			<div>
 				<dt class="text-highlighted font-medium">Build your page</dt>
 				<dd class="text-muted mt-2 text-sm leading-6">
