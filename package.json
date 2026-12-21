@@ -1,6 +1,7 @@
 {
   "name": "antelopejs-dms-module",
   "version": "0.0.1",
+  "private": true,
   "description": "A reusable AntelopeJS DMS module with a Vue frontend and a local playground",
   "license": "Apache-2.0",
   "repository": {
