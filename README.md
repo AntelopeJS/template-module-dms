@@ -28,7 +28,7 @@ my-dms-module/
 └── package.json                 # backend, frontend, build and check commands
 ```
 
-The module consumes `@antelopejs/interface-dms` and declares no interface of its own. Its playground supplies DMS, MongoDB, JWT authentication, the HTTP API, local file storage and email. There is no dependency on Stripe or any paid service.
+The module consumes `@antelopejs/interface-dms` and declares no interface of its own. Its playground supplies DMS, MongoDB, an event store, JWT authentication, the HTTP API, local file storage and email. There is no dependency on Stripe or any paid service.
 
 ## Create it
 
