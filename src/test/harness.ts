@@ -21,7 +21,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/dms",
-        version: "0.30.0",
+        version: "0.31.14",
       },
       config: {
         clientBaseUrl: `http://127.0.0.1:${API_PORT}`,
@@ -34,6 +34,13 @@ export default defineConfig({
         type: "package",
         package: "@antelopejs/mongodb",
         version: "1.9.1",
+      },
+    },
+    "event-store-database": {
+      source: {
+        type: "package",
+        package: "@antelopejs/event-store-database",
+        version: "0.1.0",
       },
     },
     "auth-jwt": {
