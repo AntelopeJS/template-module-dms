@@ -49,6 +49,13 @@ export default defineConfig({
         database: process.env.MONGODB_DATABASE ?? "dms_module_playground",
       },
     },
+    "event-store-database": {
+      source: {
+        type: "package",
+        package: "@antelopejs/event-store-database",
+        version: "0.1.0",
+      },
+    },
     "auth-jwt": {
       source: {
         type: "package",
