@@ -17,6 +17,7 @@ Once per checkout: use the Node major of `.nvmrc` (24), run `corepack enable` fo
 | --- | --- |
 | Any `.ts` file outside `frontend-vue/` | `pnpm exec oxlint <files>` and `pnpm exec oxfmt --check <files>`. |
 | Backend source in `src/`, or `playground/` | `pnpm run typecheck`. It checks `src/` and `playground/` in about 3 s, so run it whole. |
+| `src/test/`, or a module pin of `src/test/harness.ts` | `pnpm test:integration`. It downloads the pinned modules and a MongoDB binary, so it needs the network. After a pin changes, commit the lock it records in `antelope-lock/` and delete the lock of the version it replaces. |
 | A page, a `CustomComponent`, or `src/frontend-module.ts` | `pnpm run lint`. It runs oxlint, the design-system lint `lint:design`, and the frontend's lint. The last step checks every `CustomComponent` name against the frontend's registration. |
 | A `.vue` or `.ts` file in `frontend-vue/` | `pnpm --dir frontend-vue exec eslint <files>` and `pnpm --dir frontend-vue exec prettier --check <files>`, with the paths relative to `frontend-vue/`. |
 | Frontend behaviour | `pnpm --dir frontend-vue exec vitest run tests/<file>.test.ts --maxWorkers=4`. |
@@ -40,6 +41,7 @@ No check above needs a service. `compose.yaml` starts MongoDB and Mailpit only f
 
 - `pnpm run checks` in full: typecheck, oxlint and the frontend's ESLint and Prettier, oxfmt, knip, the Vitest suite, size and sync.
 - `pnpm build` and `pnpm frontend:verify` on every run, from the `extra-commands` of the `ci` job.
+- `pnpm test:integration`, in the `integration` job, on every run.
 - The template tests of `.github/scripts/template/`, on Linux, in every tier except fast.
 - The Windows legs, in the nightly tier and on a manual run with `nightly`.
 - The module locks, in the `module-locks` job.

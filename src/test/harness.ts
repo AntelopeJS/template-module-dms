@@ -33,7 +33,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/mongodb",
-        version: "1.9.1",
+        version: "1.9.4",
       },
     },
     "event-store-database": {
