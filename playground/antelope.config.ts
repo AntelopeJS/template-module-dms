@@ -22,7 +22,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/dms",
-        version: "0.31.16",
+        version: "0.32.1",
       },
       config: {
         apiBaseUrl: "${@api.API_PUBLIC_BASE_URL}",
@@ -68,7 +68,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/api",
-        version: "1.8.1",
+        version: "1.9.0",
       },
       config: {
         servers: [{ protocol: "http", port: 5010 }],
@@ -79,7 +79,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/file-storage-local",
-        version: "0.3.0",
+        version: "0.3.1",
       },
       config: {
         storagePath: resolve(__dirname, ".antelope/file-storage"),
