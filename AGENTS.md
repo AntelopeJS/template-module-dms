@@ -20,10 +20,11 @@ A module has no design system of its own. Its UI renders in the design system of
 
 Finish every change with `pnpm run checks`: typecheck, lint (oxlint and the frontend's ESLint and Prettier), format, knip, `pnpm test` (the frontend's Vitest suite), size and sync, printing only what failed.
 
-`pnpm run checks` does not cover these; CI runs the first two after it:
+`pnpm run checks` does not cover these; CI runs the first three:
 
 - `pnpm build`, which compiles the published module to `dist/`.
 - `pnpm frontend:verify`, which builds and type-checks the frontend against the installed DMS without a backend.
+- `pnpm test:integration`, which starts the modules pinned in `src/test/harness.ts` and runs the tests of `src/test/`. After a pin changes, commit the lock it records in `antelope-lock/` and delete the lock of the version it replaces.
 - The running module: start `pnpm services:up`, `pnpm dev` and `pnpm frontend:dev`, then check the affected page in the browser.
 
 ## DMS guidance

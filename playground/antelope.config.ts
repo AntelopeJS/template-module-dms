@@ -42,11 +42,18 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/mongodb",
-        version: "1.9.3",
+        version: "1.9.4",
       },
       config: {
         url: process.env.MONGODB_URL ?? "mongodb://127.0.0.1:27017",
         database: process.env.MONGODB_DATABASE ?? "dms_module_playground",
+      },
+    },
+    "event-store-database": {
+      source: {
+        type: "package",
+        package: "@antelopejs/event-store-database",
+        version: "0.1.0",
       },
     },
     "auth-jwt": {
