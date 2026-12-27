@@ -2,38 +2,27 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
-  installedModule,
+  committedModule,
   removeModuleFile,
   run,
-  succeed,
   writeModuleFile,
 } from "./helpers/scaffold.ts";
 
 const PROBE = "src/unused.ts";
 
-const module = await installedModule();
+const module = await committedModule();
 
 await test("scaffold-checks", async () => {
-  await succeed("git", ["add", "-A"], module);
-  await succeed(
-    "git",
-    [
-      "-c",
-      "user.name=template-test",
-      "-c",
-      "user.email=template-test@antelopejs.invalid",
-      "commit",
-      "-m",
-      "chore: initial commit",
-    ],
+  const checks = await run(
+    "env",
+    ["ANTELOPEJS_CHECKS_SKIP=ci:gates", "pnpm", "run", "checks"],
     module,
   );
-  const checks = await run("pnpm", ["run", "checks"], module);
   assert.equal(checks.code, 0, checks.stdout + checks.stderr);
   assert.match(
     checks.stdout + checks.stderr,
-    /^Checks: \d+ passed, 0 failed\.$/m,
-    "every check step ran and none was skipped",
+    /^Checks: \d+ passed, 0 failed, 1 skipped\.$/m,
+    "every check step ran but ci:gates, which gates.test.ts runs",
   );
 });
 

@@ -300,6 +300,26 @@ export async function installedModule(): Promise<string> {
   return module;
 }
 
+/** A created and installed module whose files are committed, as a user does before running its checks. */
+export async function committedModule(): Promise<string> {
+  const module = await installedModule();
+  await succeed("git", ["add", "-A"], module);
+  await succeed(
+    "git",
+    [
+      "-c",
+      "user.name=template-test",
+      "-c",
+      "user.email=template-test@antelopejs.invalid",
+      "commit",
+      "-m",
+      "chore: initial commit",
+    ],
+    module,
+  );
+  return module;
+}
+
 /** A created, installed and built module. */
 export async function builtModule(): Promise<string> {
   const module = await installedModule();
