@@ -1,5 +1,6 @@
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { existsSync, watch } from "node:fs";
+import { runMain } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const PLAYGROUND = fileURLToPath(new URL("../playground", import.meta.url));
@@ -12,6 +13,12 @@ const SYNC_BIN = fileURLToPath(
     import.meta.url,
   ),
 );
+const AJS_BIN = fileURLToPath(
+  new URL(
+    "../node_modules/@antelopejs/core/dist/core/cli/index.js",
+    import.meta.url,
+  ),
+);
 const SETTLE_MS = 2_000;
 
 /**
@@ -19,7 +26,7 @@ const SETTLE_MS = 2_000;
  * The sync warns on stderr and never fails the dev run.
  */
 function syncSkills() {
-  spawnSync(process.execPath, [SYNC_BIN, "sync"], {
+  spawn(process.execPath, [SYNC_BIN, "sync"], {
     cwd: PLAYGROUND,
     stdio: "inherit",
   });
@@ -27,34 +34,40 @@ function syncSkills() {
 
 /**
  * Runs {@link syncSkills} once the cache stops changing, so a module installed
- * by the first `ajs project dev` is synced after its install finishes.
- * @returns {() => void} stops the watch
+ * by the first `ajs project dev` is synced after its install finishes. Neither
+ * the watch nor its timers keep the process running.
  */
 function syncWhenCacheSettles() {
   /** @type {NodeJS.Timeout | undefined} */
   let timer;
   const schedule = () => {
     clearTimeout(timer);
-    timer = setTimeout(syncSkills, SETTLE_MS);
+    timer = setTimeout(syncSkills, SETTLE_MS).unref();
   };
   const poll = setInterval(() => {
     if (!existsSync(CACHE)) return;
     clearInterval(poll);
     schedule();
     watch(CACHE, { recursive: true }, schedule).unref();
-  }, 500);
-  return () => {
-    clearInterval(poll);
-    clearTimeout(timer);
-  };
+  }, 500).unref();
 }
 
-const stopSync = syncWhenCacheSettles();
-const dev = spawn("pnpm exec ajs project dev -p playground -w", {
-  stdio: "inherit",
-  shell: true,
-});
-dev.on("exit", (code, signal) => {
-  stopSync();
-  process.exitCode = code ?? (signal ? 1 : 0);
-});
+/**
+ * Runs `ajs project dev` in this process, so whatever stops this script stops
+ * the backend too.
+ */
+function runBackend() {
+  process.argv = [
+    process.execPath,
+    AJS_BIN,
+    "project",
+    "dev",
+    "-p",
+    "playground",
+    "-w",
+  ];
+  runMain();
+}
+
+syncWhenCacheSettles();
+runBackend();
