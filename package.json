@@ -35,7 +35,7 @@
     "format": "oxfmt . && pnpm --dir frontend-vue format",
     "test": "pnpm --dir frontend-vue test",
     "test:integration": "pnpm build && ajs module test . --timeout 30000",
-    "postinstall": "agent-skills sync",
+    "prepare": "agent-skills sync",
     "prepack": "pnpm build",
     "checks": "antelopejs-checks",
     "size": "antelopejs-check-size",

@@ -29,7 +29,7 @@ Finish every change with `pnpm run checks`: typecheck, lint (oxlint and the fron
 
 ## DMS guidance
 
-The DMS skills sync on `pnpm install`: the `postinstall` script runs `agent-skills sync`, which links the skills of the installed AntelopeJS packages into `.claude/skills` and `.agents/skills` for Claude Code and Codex. In a project created before this, run `/antelopejs:sync-skills` once, or `pnpm exec agent-skills sync`.
+The DMS skills sync on `pnpm install`: the `prepare` script runs `agent-skills sync`, which links the skills of the installed AntelopeJS packages into `.claude/skills` and `.agents/skills` for Claude Code and Codex. In a project created before this, run `/antelopejs:sync-skills` once, or `pnpm exec agent-skills sync`.
 
 The skills of the DMS modules the playground installs at runtime (dms-mailing, dms-saas and the rest, cached in `playground/.antelope/cache`) appear after the first `pnpm dev` run: `scripts/dev.mjs` runs `agent-skills sync` from `playground/` once the cache settles, and a sync warning never fails `dev`. Start the agent from `playground/` to see them.
 

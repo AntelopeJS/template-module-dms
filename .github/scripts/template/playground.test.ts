@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { join } from "node:path";
 import { test } from "node:test";
 
 import {
@@ -62,12 +61,9 @@ await test("playground-dev", async (t) => {
     config.replace("port: 5010", `port: ${port}`),
   );
 
-  const app = start(
-    join(module, "node_modules/.bin/ajs"),
-    ["project", "dev", "-p", "playground", "-w"],
-    module,
-    { MONGODB_URL: mongoUrl },
-  );
+  const app = start(process.execPath, ["scripts/dev.mjs"], module, {
+    MONGODB_URL: mongoUrl,
+  });
   t.after(() => app.kill());
   await app.waitFor(
     new RegExp(`listening on http://127\\.0\\.0\\.1:${port}`),
@@ -100,6 +96,11 @@ await test("playground-dev", async (t) => {
   assert.ok(
     stopped.code === 130 || stopped.signal === "SIGINT",
     `Ctrl+C ends the backend: exit ${stopped.code}, signal ${stopped.signal}\n${app.output()}`,
+  );
+  assert.match(
+    app.output(),
+    /Stopped the project/,
+    "signalling the dev script alone shuts the backend down",
   );
   assert.match(
     app.output(),

@@ -38,9 +38,11 @@ const GIT_IDENTITY = [
   "commit.gpgsign=false",
 ];
 
-/** A new empty folder under the OS temp directory, which honours `TMPDIR`. */
+/** A new empty folder under the OS temp directory, which honours `TMPDIR`, removed when the test file's process exits. */
 function scratch(name: string): string {
-  return mkdtempSync(join(tmpdir(), `template-${name}-`));
+  const folder = mkdtempSync(join(tmpdir(), `template-${name}-`));
+  process.once("exit", () => rmSync(folder, { recursive: true, force: true }));
+  return folder;
 }
 
 function git(cwd: string, args: string[]): string {
@@ -165,6 +167,11 @@ export function run(
     child.stdout.on("data", (chunk: Buffer) => (stdout += chunk.toString()));
     child.stderr.on("data", (chunk: Buffer) => (stderr += chunk.toString()));
     child.once("error", fail);
+    child.once("exit", (_, signal) => {
+      if (signal === null) return;
+      child.stdout.destroy();
+      child.stderr.destroy();
+    });
     child.once("close", (code, signal) =>
       done({ code, signal, stdout, stderr }),
     );
