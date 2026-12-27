@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { join } from "node:path";
 import { test } from "node:test";
 
 import {
@@ -100,7 +101,7 @@ await test("skills-sync", async () => {
   const manifest = readModuleFile(module, "package.json") ?? "";
   assert.match(
     manifest,
-    /"postinstall":\s*"agent-skills sync"/,
+    /"prepare":\s*"agent-skills sync"/,
     "pnpm install syncs the package skills",
   );
   assert.match(
@@ -157,5 +158,29 @@ await test("module-build", async () => {
     readModuleFile(module, "dist/pages/welcome.js") ?? "",
     /WelcomePage/,
     "the page is compiled",
+  );
+});
+
+await test("module-pack-installs", async () => {
+  const module = await installedModule();
+  await succeed("pnpm", ["pack"], module);
+  const consumer = join(module, "../consumer");
+  await succeed(
+    "npm",
+    [
+      "install",
+      "--prefix",
+      consumer,
+      join(module, "antelopejs-dms-module-0.0.1.tgz"),
+    ],
+    module,
+  );
+  assert.notEqual(
+    readModuleFile(
+      consumer,
+      "node_modules/antelopejs-dms-module/dist/index.js",
+    ),
+    undefined,
+    "npm installs the packed module with its build output",
   );
 });
