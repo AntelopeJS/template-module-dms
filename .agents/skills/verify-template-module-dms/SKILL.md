@@ -40,7 +40,7 @@ No check above needs a service. `compose.yaml` starts MongoDB and Mailpit only f
 - `pnpm run checks` in full: typecheck, oxlint and the frontend's ESLint and Prettier, oxfmt, knip, the Vitest suite, size and sync.
 - `pnpm build` and `pnpm frontend:verify` on every run, from the `extra-commands` of the `ci` job.
 - `pnpm test:integration`, in the `integration` job, on every run.
-- The template tests of `.github/scripts/template/`, on Linux, in every tier except fast.
+- The template tests of `.github/scripts/template/`, on Linux, in every tier except fast: one runner per test file in the `template` job, and in the `ci` job on the nightly schedule. After you add a test file, add a shard to the `template` job.
 - The Windows legs, in the nightly tier and on a manual run with `nightly`.
 - The module locks, in the `module-locks` job.
 
