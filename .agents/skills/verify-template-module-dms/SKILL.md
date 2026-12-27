@@ -9,7 +9,7 @@ CI runs every check on every pull request, and the merge queue runs the full sui
 
 ## Setup
 
-Once per checkout: use the Node major of `.nvmrc` (24), run `corepack enable` for the pnpm of `packageManager`, then `pnpm install --frozen-lockfile`. It also installs `frontend-vue/` from its own lockfile, and its `prepare` script installs the lefthook hooks.
+Once per checkout: use the Node major of `.nvmrc` (24), run `corepack enable` for the pnpm of `packageManager`, then `pnpm install --frozen-lockfile`. It also installs `frontend-vue/` from its own lockfile, and its `prepare` script syncs the package skills.
 
 ## What to run for your change
 
@@ -23,13 +23,11 @@ Once per checkout: use the Node major of `.nvmrc` (24), run `corepack enable` fo
 | Frontend behaviour | `pnpm --dir frontend-vue exec vitest run tests/<file>.test.ts --maxWorkers=4`. |
 | A frontend dependency, `dms.frontend.ts` or the `engines` range | `pnpm frontend:verify`. It builds and type-checks the frontend against the installed DMS in about 30 s, with no backend. |
 | A template test in `.github/scripts/template/` | `pnpm exec tsc -p .github/scripts/template`, then `node --test --test-concurrency=4 .github/scripts/template/<file>.test.ts`. Each file runs `ajs module init` and installs the new module from the registry, so it needs the network and takes about 20 s. |
-| `README.md`, `AGENTS.md` or another Markdown file | `pnpm exec oxfmt --check <files>`. A command the README names must be a `package.json` script: `docs.test.ts` checks it. |
+| `README.md`, `AGENTS.md` or another Markdown file | `pnpm run ci:gates`, which checks the docs and the skills; `oxfmt` ignores Markdown. A command the README names must be a `package.json` script: `docs.test.ts` checks it. |
 | `scripts/dev.mjs` or the `dev` script | `pnpm exec tsc -p scripts` and the lint row above. The `skills-sync` template test asserts the script, and `playground.test.ts`, which needs Docker, runs it and stops it. |
 | A file under `playground/design/` | Nothing locally: oxfmt skips it and no CI job compiles it. The DMS package reads it when the dashboard starts, so check it with `pnpm frontend:dev`. |
 | A lint directive, `@ts-expect-error` or `SAFETY:` comment | `pnpm run suppressions`. After you remove one, run `pnpm run suppressions:update` and commit `guardrails.suppressions.json`. |
 | A file `antelopejs-sync` writes (`ci.yml`, the Guardrails block of `AGENTS.md`, the preset configs, the `technical-writing` and `unslop` skills) | Nothing by hand. Bump `@antelopejs/tooling-configs`, run `pnpm run sync`, then `pnpm run sync:check`. |
-
-The commit hook formats, lints and size-checks the staged files again, and the push hook runs `pnpm run typecheck`.
 
 ## Services
 
