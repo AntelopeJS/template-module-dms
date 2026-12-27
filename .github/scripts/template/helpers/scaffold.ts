@@ -167,6 +167,11 @@ export function run(
     child.stdout.on("data", (chunk: Buffer) => (stdout += chunk.toString()));
     child.stderr.on("data", (chunk: Buffer) => (stderr += chunk.toString()));
     child.once("error", fail);
+    child.once("exit", (_, signal) => {
+      if (signal === null) return;
+      child.stdout.destroy();
+      child.stderr.destroy();
+    });
     child.once("close", (code, signal) =>
       done({ code, signal, stdout, stderr }),
     );
