@@ -49,6 +49,20 @@ async function mongo(container: string): Promise<string> {
 
 await test("playground-dev", async (t) => {
   const module = await builtModule();
+  await succeed(
+    "pnpm",
+    [
+      "exec",
+      "ajs",
+      "project",
+      "build",
+      "-p",
+      "playground",
+      "--modules-only",
+      "--frozen-modules",
+    ],
+    module,
+  );
   const container = `template-module-dms-mongo-${process.pid}`;
   t.after(() => run("docker", ["rm", "-f", container]));
   const mongoUrl = await mongo(container);
