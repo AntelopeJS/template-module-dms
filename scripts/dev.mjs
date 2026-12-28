@@ -34,8 +34,9 @@ function syncSkills() {
 
 /**
  * Runs {@link syncSkills} once the cache stops changing, so a module installed
- * by the first `ajs project dev` is synced after its install finishes. Neither
- * the watch nor its timers keep the process running.
+ * by the first `ajs project dev` is synced after its install finishes: `ajs`
+ * then rewrites `manifest.json` at the top of the cache, the only folder
+ * watched. Neither the watch nor its timers keep the process running.
  */
 function syncWhenCacheSettles() {
   /** @type {NodeJS.Timeout | undefined} */
@@ -48,7 +49,7 @@ function syncWhenCacheSettles() {
     if (!existsSync(CACHE)) return;
     clearInterval(poll);
     schedule();
-    watch(CACHE, { recursive: true }, schedule).unref();
+    watch(CACHE, schedule).unref();
   }, 500).unref();
 }
 

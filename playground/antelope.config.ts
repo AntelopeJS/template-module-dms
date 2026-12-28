@@ -85,6 +85,7 @@ export default defineConfig({
         storagePath: resolve(__dirname, ".antelope/file-storage"),
         baseUrl: "${@api.API_PUBLIC_BASE_URL}",
         defaultVisibility: "private",
+        stagingExpiration: 24 * 60 * 60,
       },
     },
     nodemailer: {
