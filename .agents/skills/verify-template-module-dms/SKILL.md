@@ -22,7 +22,7 @@ Once per checkout: use the Node major of `.nvmrc` (24), run `corepack enable` fo
 | A `.vue` or `.ts` file in `frontend-vue/` | `pnpm --dir frontend-vue exec eslint <files>` and `pnpm --dir frontend-vue exec prettier --check <files>`, with the paths relative to `frontend-vue/`. |
 | Frontend behaviour | `pnpm --dir frontend-vue exec vitest run tests/<file>.test.ts --maxWorkers=4`. |
 | A frontend dependency, `dms.frontend.ts` or the `engines` range | `pnpm frontend:verify`. It builds and type-checks the frontend against the installed DMS in about 30 s, with no backend. |
-| A template test in `.github/scripts/template/` | `pnpm exec tsc -p .github/scripts/template`, then `node --test --test-concurrency=4 .github/scripts/template/<file>.test.ts`. Each file runs `ajs module init` and installs the new module from the registry, so it needs the network and takes about 20 s. |
+| A template test in `.github/scripts/template/` | `pnpm exec tsc -p .github/scripts/template`, then `node --test --test-concurrency=4 .github/scripts/template/<file>.test.ts`. Each file runs `ajs module init` and installs the new module from the registry, so it needs the network and takes about 20 s. `playground.test.ts` also needs Docker, for its own MongoDB container. |
 | `README.md`, `AGENTS.md` or another Markdown file | `pnpm run ci:gates`, which checks the docs and the skills; `oxfmt` ignores Markdown. A command the README names must be a `package.json` script: `docs.test.ts` checks it. |
 | `scripts/dev.mjs` or the `dev` script | `pnpm exec tsc -p scripts` and the lint row above. The `skills-sync` template test asserts the script, and `playground.test.ts`, which needs Docker, runs it and stops it. |
 | A file under `playground/design/` | Nothing locally: oxfmt skips it and no CI job compiles it. The DMS package reads it when the dashboard starts, so check it with `pnpm frontend:dev`. |
@@ -31,17 +31,17 @@ Once per checkout: use the Node major of `.nvmrc` (24), run `corepack enable` fo
 
 ## Services
 
-No check above needs a service. `compose.yaml` starts MongoDB and Mailpit only for the running module (`pnpm services:up`, `pnpm dev`, `pnpm frontend:dev`), which CI does not drive and this skill does not ask for.
+No check above needs the services of `compose.yaml`: they are for running the module by hand (`pnpm services:up`, `pnpm dev`, `pnpm frontend:dev`), which this skill does not ask for.
 
 ## Left to CI
 
-`ci.yml` calls `AntelopeJS/.github/.github/workflows/ci-node.yml@v2`. Its `ci / checks` job and the `verdict` job are the required checks. Do not run these locally:
+`ci.yml` calls `AntelopeJS/.github/.github/workflows/ci-node.yml@v2`. Its `ci / checks` job and the `verdict` job are the required checks. Do not run these locally. The `pnpm run checks` rule of `AGENTS.md` is for a module created from this template, which gets no copy of this skill:
 
 - `pnpm run checks` in full: typecheck, oxlint and the frontend's ESLint and Prettier, oxfmt, knip, the Vitest suite, size and sync.
 - `pnpm build` and `pnpm frontend:verify` on every run, from the `extra-commands` of the `ci` job.
 - `pnpm test:integration`, in the `integration` job, on every run.
 - The template tests of `.github/scripts/template/`, on Linux, in every tier except fast: one runner per test file in the `template` job, and in the `ci` job on the nightly schedule. After you add a test file, add a shard to the `template` job.
-- The Windows legs, in the nightly tier and on a manual run with `nightly`.
+- The Windows legs and Stress, in the scheduled run of Sunday (UTC) and on a manual run with `nightly`.
 - The module locks, in the `module-locks` job.
 
 When a CI check fails, reproduce that check or test file with its row above, fix it, and push.
