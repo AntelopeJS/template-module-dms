@@ -44,4 +44,14 @@ await test("scaffold-docs", async () => {
     undefined,
     "AGENTS.md exists",
   );
+  const config = readModuleFile(module, "playground/antelope.config.ts") ?? "";
+  const example = readModuleFile(module, "playground/.env.example") ?? "";
+  const read = [...config.matchAll(/process\.env\.(\w+)/g)].map(
+    (found) => found[1] ?? "",
+  );
+  assert.deepEqual(
+    read.filter((name) => !new RegExp(`^${name}=`, "m").test(example)),
+    [],
+    "playground/.env.example names every variable the playground reads",
+  );
 });
