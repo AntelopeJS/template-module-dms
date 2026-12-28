@@ -43,7 +43,7 @@ cd my-dms-module
 
 The command installs both backend and frontend packages through the pnpm workspace. Each package keeps its existing lockfile to preserve its dependency resolution.
 
-No setup script or `.env` is required for development. The playground uses development JWT secrets, and the frontend loader generates an ephemeral session secret. Restarting the frontend can invalidate sessions. Do not deploy the playground with its default secrets. The production server, `ajs dms start`, requires an explicit `DMS_SESSION_SECRET` of at least 32 characters.
+No setup script or `.env` is required for development. The playground uses development JWT secrets, and the frontend loader generates a session secret that it keeps for later runs, so sessions survive a restart. Do not deploy the playground with its default secrets. The production server, `ajs dms start`, requires an explicit `DMS_SESSION_SECRET` of at least 32 characters.
 
 ## Run it
 
@@ -114,13 +114,13 @@ modules: {
 }
 ```
 
-Install both packages with `pnpm install` when working from a checkout. After publishing your renamed module, use a `package` source instead of `local`. The package includes `dist/` and the Vue frontend sources, and leaves out the playground, credentials and local data. `frontend:build` builds a whole dashboard for the playground. Publishing the reusable module does not need it.
+Install both packages with `pnpm install` when working from a checkout. To publish your renamed module, first remove `"private": true` from `package.json`: npm refuses to publish the package while it is there, and `npm publish --dry-run` does not warn you. Then use a `package` source instead of `local`. The package includes `dist/` and the Vue frontend sources, and leaves out the playground, credentials and local data. `frontend:build` builds a whole dashboard for the playground. Publishing the reusable module does not need it.
 
 ## Next steps
 
 - [Creating a module](https://framework.antelopejs.com/docs/module-development/creating-a-module): AntelopeJS lifecycle and package layout.
 - [DMS documentation](https://github.com/AntelopeJS/dms/tree/main/packages/dms/docs): pages, components, data and permissions.
-- [Frontend modules](https://github.com/AntelopeJS/dms/blob/main/packages/dms/docs/02.building/08.frontend-layer.md): the Vue SDK and component naming.
+- [Frontend modules](https://dms.antelopejs.com/docs/frontend/frontend-modules): the Vue SDK and component naming.
 
 Using an AI coding agent? Install the [AntelopeJS agent skills plugin](https://github.com/AntelopeJS/agent-skills). See [AGENTS.md](./AGENTS.md) for the DMS-specific guidance shipped with the installed packages.
 
