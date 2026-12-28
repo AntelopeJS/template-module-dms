@@ -23,6 +23,9 @@ jobs:
     with:
       projects: |
         playground
+      commands: |
+        rm -rf antelope-lock
+        pnpm test:integration
     secrets:
       RELEASE_APP_ID: ${{ secrets.RELEASE_APP_ID }}
       RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
