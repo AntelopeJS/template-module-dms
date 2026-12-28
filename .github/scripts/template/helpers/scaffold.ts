@@ -5,6 +5,7 @@ import {
   lstatSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   readlinkSync,
   rmSync,
@@ -195,6 +196,8 @@ export async function succeed(
 /** A process left running, such as `ajs project dev`, with what it printed so far. */
 export interface Running {
   output(): string;
+  /** How many inotify watches the process holds, from Linux's `/proc`. */
+  watches(): number;
   /** Resolves once the output matches `pattern`; rejects when the process exits first or `timeoutMs` passes. */
   waitFor(pattern: RegExp, timeoutMs: number): Promise<void>;
   /** Sends SIGINT, as Ctrl+C does, and resolves with how the process ended. */
@@ -246,6 +249,19 @@ export function start(
   };
   return {
     output: () => stdout + stderr,
+    watches() {
+      const descriptors = `/proc/${child.pid}/fdinfo`;
+      return readdirSync(descriptors)
+        .map((descriptor) =>
+          existsSync(join(descriptors, descriptor))
+            ? readFileSync(join(descriptors, descriptor), "utf8")
+            : "",
+        )
+        .reduce(
+          (count, info) => count + (info.match(/^inotify /gm)?.length ?? 0),
+          0,
+        );
+    },
     async waitFor(pattern, timeoutMs) {
       const deadline = Date.now() + timeoutMs;
       while (!pattern.test(stdout + stderr)) {

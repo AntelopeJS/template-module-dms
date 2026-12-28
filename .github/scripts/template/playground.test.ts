@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { mkdirSync, utimesSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 
 import {
@@ -14,6 +16,25 @@ import {
 const MONGO_IMAGE = "mongo:8.0";
 
 const CONFIG = "playground/antelope.config.ts";
+
+/** Where the playground keeps the uploads no form has saved yet. */
+const STAGING = "playground/.antelope/file-storage/__staging__";
+
+const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1_000;
+
+/** The skill of a module only the playground installs, so no root install links it. */
+const MODULE_SKILL =
+  "playground/.claude/skills/interface-mongodb-mongodb-interface/SKILL.md";
+
+/** Far above the few folders the backend watches, far below the files of the module cache. */
+const MAX_WATCHES = 100;
+
+/** Resolves once `met` holds or 30 s have passed; the caller asserts which. */
+async function until(met: () => boolean): Promise<void> {
+  const deadline = Date.now() + 30_000;
+  while (!met() && Date.now() < deadline)
+    await new Promise((wait) => setTimeout(wait, 250));
+}
 
 /** Starts a MongoDB container on a free loopback port and resolves with its URL once it answers a ping. */
 async function mongo(container: string): Promise<string> {
@@ -58,8 +79,15 @@ await test("playground-dev", async (t) => {
   writeModuleFile(
     module,
     CONFIG,
-    config.replace("port: 5010", `port: ${port}`),
+    config
+      .replace("port: 5010", `port: ${port}`)
+      .replace("storagePath:", "cleanupInterval: 1, storagePath:"),
   );
+  mkdirSync(join(module, STAGING), { recursive: true });
+  writeModuleFile(module, `${STAGING}/abandoned.txt`, "abandoned");
+  writeModuleFile(module, `${STAGING}/fresh.txt`, "fresh");
+  const abandoned = new Date(Date.now() - TWO_DAYS_MS);
+  utimesSync(join(module, STAGING, "abandoned.txt"), abandoned, abandoned);
 
   const app = start(process.execPath, ["scripts/dev.mjs"], module, {
     MONGODB_URL: mongoUrl,
@@ -91,6 +119,29 @@ await test("playground-dev", async (t) => {
       await new Promise((wait) => setTimeout(wait, 1_000));
   }
   assert.match(collections, /tenant/, "DMS created its tenant collection");
+
+  await until(() => readModuleFile(module, MODULE_SKILL) !== undefined);
+  assert.notEqual(
+    readModuleFile(module, MODULE_SKILL),
+    undefined,
+    "the dev script links the skills of the modules the playground installs",
+  );
+  const watches = app.watches();
+  assert.ok(
+    watches < MAX_WATCHES,
+    `the dev script holds ${watches} file watches, so a large module cache cannot exhaust the machine's`,
+  );
+
+  await until(
+    () => readModuleFile(module, `${STAGING}/abandoned.txt`) === undefined,
+  );
+  assert.deepEqual(
+    ["abandoned.txt", "fresh.txt"].filter(
+      (file) => readModuleFile(module, `${STAGING}/${file}`) !== undefined,
+    ),
+    ["fresh.txt"],
+    "an upload no form saves is deleted after a day, not before",
+  );
 
   const stopped = await app.interrupt();
   assert.ok(
