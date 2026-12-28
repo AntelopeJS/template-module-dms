@@ -26,6 +26,8 @@ const KEPT = [
   "playground/antelope.config.ts",
   "playground/.env.example",
   "compose.yaml",
+  ".claude/skills/my-skill/SKILL.md",
+  ".agents/skills/my-skill/SKILL.md",
 ];
 
 async function ignored(module: string, path: string): Promise<boolean> {
@@ -51,7 +53,7 @@ await test("scaffold-gitignore", async () => {
       .filter((verdict) => IGNORED.includes(verdict.path) !== verdict.ignored)
       .map((verdict) => verdict.path),
     [],
-    "git ignores secrets, dependencies and build output, and keeps the sources",
+    "git ignores secrets, dependencies and build output, and keeps the sources and the user's own skills",
   );
   const untracked = await succeed(
     "git",
@@ -61,13 +63,13 @@ await test("scaffold-gitignore", async () => {
   const leaked = untracked.stdout
     .split("\n")
     .filter((path) =>
-      /^(node_modules|dist|frontend-vue\/node_modules|playground\/\.antelope)\/|(^|\/)\.env$/.test(
+      /^(node_modules|dist|frontend-vue\/node_modules|playground\/\.antelope|\.(?:claude|agents)\/skills)\/|(^|\/)\.env$/.test(
         path,
       ),
     );
   assert.deepEqual(
     leaked,
     [],
-    "no secret, dependency or build output is left untracked after install, build and a playground .env",
+    "no secret, dependency, build output or synced skill is left untracked after install, build and a playground .env",
   );
 });

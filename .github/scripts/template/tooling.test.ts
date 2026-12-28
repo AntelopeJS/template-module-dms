@@ -10,6 +10,8 @@ import {
 
 const PROBE = "src/unused.ts";
 
+const PLAYGROUND_PROBE = "playground/unused.ts";
+
 const module = await committedModule();
 
 await test("scaffold-checks", async () => {
@@ -23,6 +25,25 @@ await test("scaffold-checks", async () => {
     checks.stdout + checks.stderr,
     /^Checks: \d+ passed, 0 failed, 1 skipped\.$/m,
     "every check step ran but ci:gates, which gates.test.ts runs",
+  );
+});
+
+await test("scaffold-typechecks-node-globals", async (t) => {
+  t.after(() => {
+    removeModuleFile(module, PROBE);
+    removeModuleFile(module, PLAYGROUND_PROBE);
+  });
+  for (const probe of [PROBE, PLAYGROUND_PROBE])
+    writeModuleFile(
+      module,
+      probe,
+      "export const owned = Object.hasOwn({}, 'key');\nexport const sorted = [2, 1].toSorted();\nexport const deferred = Promise.withResolvers<void>();\n",
+    );
+  const typecheck = await run("pnpm", ["run", "typecheck"], module);
+  assert.equal(
+    typecheck.code,
+    0,
+    `the backend and the playground know what the required Node has\n${typecheck.stdout}${typecheck.stderr}`,
   );
 });
 
