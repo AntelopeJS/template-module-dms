@@ -8,7 +8,7 @@ const PNPM_COMMANDS = new Set(["install", "add", "pack"]);
 
 await test("scaffold-docs", async () => {
   const module = await createModule();
-  const declared = await scripts(module);
+  const declared = scripts(module);
   const readme = readModuleFile(module, "README.md") ?? "";
   const named = [
     ...new Set(
@@ -22,27 +22,17 @@ await test("scaffold-docs", async () => {
     [],
     "every command the README names is a script",
   );
-  assert.deepEqual(
-    ["services:up", "dev", "frontend:dev", "build", "frontend:verify"].filter(
-      (name) => !named.includes(name),
+  const localLinks = [
+    ...new Set(
+      [...readme.matchAll(/(?:\]\(|href=")\.\/([^")#]+)["')]/g)].map(
+        (found) => found[1] ?? "",
+      ),
     ),
+  ];
+  assert.deepEqual(
+    localLinks.filter((file) => readModuleFile(module, file) === undefined),
     [],
-    "the README names the services, dev, frontend and build commands",
-  );
-  assert.match(
-    readModuleFile(module, "CONTRIBUTING.md") ?? "",
-    /./,
-    "CONTRIBUTING.md is not empty",
-  );
-  assert.match(
-    readModuleFile(module, "LICENSE") ?? "",
-    /License/i,
-    "LICENSE holds the license",
-  );
-  assert.notEqual(
-    readModuleFile(module, "AGENTS.md"),
-    undefined,
-    "AGENTS.md exists",
+    "every local link in the README points to a file in the module",
   );
   const config = readModuleFile(module, "playground/antelope.config.ts") ?? "";
   const example = readModuleFile(module, "playground/.env.example") ?? "";

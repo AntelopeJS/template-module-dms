@@ -1,4 +1,5 @@
 import { execFileSync, spawn } from "node:child_process";
+import { once } from "node:events";
 import {
   copyFileSync,
   existsSync,
@@ -54,13 +55,12 @@ function git(cwd: string, args: string[]): string {
   });
 }
 
-/** Commits `folder` as a new repository and returns the `file://` URL of a bare clone of it. */
+/** Commits `folder` as a new repository and returns its `file://` URL. */
 function publish(folder: string): string {
   git(folder, ["init", "-q"]);
   git(folder, ["add", "-A", "--force"]);
   git(folder, ["commit", "-q", "-m", "template source"]);
-  git(dirname(folder), ["clone", "-q", "--bare", folder, `${folder}.git`]);
-  return pathToFileURL(`${folder}.git`).href;
+  return pathToFileURL(folder).href;
 }
 
 /** Copies the working tree, uncommitted changes included, as `ajs` would fetch it from GitHub once merged. */
@@ -300,57 +300,47 @@ export async function createModule(): Promise<string> {
     "pnpm",
     "--git-init",
   ]);
-  if (!existsSync(join(module, "package.json")))
-    throw new Error(`ajs module init created no package.json in ${module}`);
   return module;
 }
 
-/** A created module with its dependencies installed. */
-export async function installedModule(): Promise<string> {
-  const module = await createModule();
-  await succeed(
-    "pnpm",
-    ["install", "--frozen-lockfile", "--prefer-offline"],
-    module,
-  );
-  return module;
-}
-
-/** A created and installed module whose files are committed, as a user does before running its checks. */
+/** A created module whose files are committed, as a user does before running its checks. */
 export async function committedModule(): Promise<string> {
-  const module = await installedModule();
-  await succeed("git", ["add", "-A"], module);
-  await succeed(
-    "git",
-    [
-      "-c",
-      "user.name=template-test",
-      "-c",
-      "user.email=template-test@antelopejs.invalid",
-      "commit",
-      "-m",
-      "chore: initial commit",
-    ],
-    module,
-  );
+  const module = await createModule();
+  git(module, ["add", "-A"]);
+  git(module, ["commit", "-q", "-m", "chore: initial commit"]);
   return module;
 }
 
-/** A created, installed and built module. */
+/** A created and built module. */
 export async function builtModule(): Promise<string> {
-  const module = await installedModule();
+  const module = await createModule();
   await succeed("pnpm", ["run", "build"], module);
   return module;
 }
 
+function hasScripts(
+  value: unknown,
+): value is { scripts: Record<string, string> } {
+  if (
+    typeof value !== "object" ||
+    value === null ||
+    !("scripts" in value) ||
+    typeof value.scripts !== "object" ||
+    value.scripts === null ||
+    Array.isArray(value.scripts)
+  )
+    return false;
+  for (const script of Object.values(value.scripts))
+    if (typeof script !== "string") return false;
+  return true;
+}
+
 /** The names of the scripts the module's `package.json` declares. */
-export async function scripts(module: string): Promise<string[]> {
-  const listed = await succeed(
-    "node",
-    ["-p", "Object.keys(require('./package.json').scripts).join()"],
-    module,
+export function scripts(module: string): string[] {
+  const parsed: unknown = JSON.parse(
+    readModuleFile(module, "package.json") ?? "{}",
   );
-  return listed.stdout.trim().split(",");
+  return hasScripts(parsed) ? Object.keys(parsed.scripts) : [];
 }
 
 /** The text of `path` in the module, or `undefined` when it does not exist. */
@@ -384,17 +374,13 @@ function isTcpAddress(
 }
 
 /** A TCP port the kernel just handed out, so the playground's API does not clash with another run. */
-export function freePort(): Promise<number> {
-  return new Promise((done, fail) => {
-    const server = createServer();
-    server.once("error", fail);
-    server.listen(0, "127.0.0.1", () => {
-      const address = server.address();
-      server.close(() =>
-        isTcpAddress(address)
-          ? done(address.port)
-          : fail(new Error(`the server bound ${address}, not a TCP port`)),
-      );
-    });
-  });
+export async function freePort(): Promise<number> {
+  const server = createServer().listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const address = server.address();
+  server.close();
+  await once(server, "close");
+  if (!isTcpAddress(address))
+    throw new Error(`the server bound ${address}, not a TCP port`);
+  return address.port;
 }

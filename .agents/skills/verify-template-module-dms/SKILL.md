@@ -36,14 +36,9 @@ No check above needs the services of `compose.yaml`: they are for running the mo
 
 ## Left to CI
 
-`ci.yml` calls `AntelopeJS/.github/.github/workflows/ci-node.yml@v2`. Its `ci / checks` job and the `verdict` job are the required checks. Do not run these locally. The `pnpm run checks` rule of `AGENTS.md` is for a module created from this template, which gets no copy of this skill:
+`ci.yml` calls `AntelopeJS/.github/.github/workflows/ci-node.yml@v2`. Its `ci / checks` job and the `verdict` job are the required checks. Do not run these locally. The `pnpm run checks` rule of `AGENTS.md` is for a module created from this template, which gets no copy of this skill.
 
-- `pnpm run checks` in full: typecheck, oxlint and the frontend's ESLint and Prettier, oxfmt, knip, the Vitest suite, size and sync.
-- `pnpm build` and `pnpm frontend:verify` on every run, from the `extra-commands` of the `ci` job.
-- `pnpm test:integration`, in the `integration` job, on every run.
-- The template tests of `.github/scripts/template/`, on Linux, in every tier except fast: one runner per test file in the `template` job, and in the `ci` job on the nightly schedule. After you add a test file, add a shard to the `template` job.
-- The Windows legs and Stress, in the scheduled run of Sunday (UTC) and on a manual run with `nightly`.
-- The module locks, in the `module-locks` job.
+The template tests of `.github/scripts/template/` run on Linux in every tier except fast: one runner per test file in the `template` job, and in the `ci` job on the nightly schedule. After you add a test file, add a shard to the `template` job.
 
 When a CI check fails, reproduce that check or test file with its row above, fix it, and push.
 

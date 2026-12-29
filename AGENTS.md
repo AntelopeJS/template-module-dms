@@ -14,8 +14,6 @@ Module pages require platform-owner access.
 
 A module has no design system of its own. Its UI renders in the design system of the project that installs it, so build it from that design system's tokens and atoms. A semantic class such as `text-primary` is a token. Never give the module a color, font, radius, spacing or shadow of its own through a class, `app.config.ts` or a stylesheet. `pnpm run lint:design` reports a hard color or an off-scale size in `frontend-vue/`. Fix each finding: never record one in `eslint-suppressions.json`. `pnpm run lint:suppressions`, part of `pnpm run lint`, fails when that file exists anywhere in the repository.
 
-`playground/design/` themes only the local playground, and the package does not publish it. The DMS `design_*` tools read and write it.
-
 ## Checks
 
 Finish every change with `pnpm run checks`: typecheck, lint (oxlint and the frontend's ESLint and Prettier), format, knip, `pnpm test` (the frontend's Vitest suite), size and sync, printing only what failed.
@@ -29,7 +27,7 @@ Finish every change with `pnpm run checks`: typecheck, lint (oxlint and the fron
 
 ## DMS guidance
 
-The DMS skills sync on `pnpm install`: the `prepare` script runs `agent-skills sync`, which links the skills of the installed AntelopeJS packages into `.claude/skills` and `.agents/skills` for Claude Code and Codex. In a project created before this, run `/antelopejs:sync-skills` once, or `pnpm exec agent-skills sync`.
+The DMS skills sync on `pnpm install`: the `prepare` script runs `agent-skills sync`, which links the skills of the installed AntelopeJS packages into `.claude/skills` and `.agents/skills` for Claude Code and Codex.
 
 The skills of the modules that `playground/antelope.config.ts` installs at runtime, cached in `playground/.antelope/cache`, appear after the first `pnpm dev` run: `scripts/dev.mjs` runs `agent-skills sync` from `playground/` once the cache settles, and a sync warning never fails `dev`. Start the agent from `playground/` to see them.
 
