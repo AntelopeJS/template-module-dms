@@ -10,24 +10,6 @@ A starter for a reusable [AntelopeJS](https://github.com/AntelopeJS/antelopejs) 
 
 ## What you get
 
-```text
-my-dms-module/
-├── src/
-│   ├── index.ts                  # registers the module and its frontend
-│   └── pages/welcome.ts          # backend page and props for the Vue component
-├── frontend-vue/                 # separate package, loaded by the DMS frontend
-│   ├── dms.frontend.ts           # registers ExampleWelcome
-│   ├── app/components/WelcomeCard.vue
-│   └── tests/welcome-card.test.ts
-├── playground/
-│   ├── antelope.config.ts        # local module + DMS and its providers
-│   ├── design/theme.json         # the playground's design system, empty
-│   └── .env.example              # optional local overrides
-├── compose.yaml                 # local MongoDB and Mailpit
-├── oxlint.config.ts             # lint, oxfmt.config.ts formatting, knip.config.ts dead code
-└── package.json                 # backend, frontend, build and check commands
-```
-
 The module consumes `@antelopejs/interface-dms` and declares no interface of its own. Its playground supplies DMS, MongoDB, an event store, JWT authentication, the HTTP API, local file storage and email. There is no dependency on Stripe or any paid service.
 
 ## Create it
@@ -126,7 +108,7 @@ Using an AI coding agent? Install the [AntelopeJS agent skills plugin](https://g
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). Run `pnpm run checks`, `pnpm build` and `pnpm frontend:verify` before opening a pull request.
+See the [AntelopeJS contribution guide](https://github.com/AntelopeJS/.github/blob/main/CONTRIBUTING.md).
 
 ## License
 

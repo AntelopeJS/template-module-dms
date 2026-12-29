@@ -17,8 +17,6 @@ concurrency:
 
 jobs:
   refresh:
-    permissions:
-      contents: read
     uses: AntelopeJS/.github/.github/workflows/module-locks-refresh.yml@v2
     with:
       projects: |

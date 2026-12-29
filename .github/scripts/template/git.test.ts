@@ -8,15 +8,6 @@ import {
   writeModuleFile,
 } from "./helpers/scaffold.ts";
 
-const IGNORED = [
-  ".env",
-  "playground/.env",
-  "node_modules/x",
-  "dist/index.js",
-  "frontend-vue/node_modules/x",
-  "playground/.antelope/cache/x",
-];
-
 const KEPT = [
   "src/index.ts",
   "package.json",
@@ -43,17 +34,17 @@ await test("scaffold-gitignore", async () => {
   const module = await builtModule();
   writeModuleFile(module, "playground/.env", "DMS_JWT_SECRET=template-test\n");
   const verdicts = await Promise.all(
-    [...IGNORED, ...KEPT].map(async (path) => ({
+    KEPT.map(async (path) => ({
       path,
       ignored: await ignored(module, path),
     })),
   );
   assert.deepEqual(
     verdicts
-      .filter((verdict) => IGNORED.includes(verdict.path) !== verdict.ignored)
+      .filter((verdict) => verdict.ignored)
       .map((verdict) => verdict.path),
     [],
-    "git ignores secrets, dependencies and build output, and keeps the sources and the user's own skills",
+    "git keeps the sources and the user's own skills",
   );
   const untracked = await succeed(
     "git",

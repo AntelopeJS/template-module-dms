@@ -37,7 +37,7 @@ await test("scaffold-typechecks-node-globals", async (t) => {
     writeModuleFile(
       module,
       probe,
-      "export const owned = Object.hasOwn({}, 'key');\nexport const sorted = [2, 1].toSorted();\nexport const deferred = Promise.withResolvers<void>();\n",
+      "import fs from 'node:fs';\nexport const read = fs.readFileSync;\nexport const owned = Object.hasOwn({}, 'key');\nexport const sorted = [2, 1].toSorted();\nexport const deferred = Promise.withResolvers<void>();\n",
     );
   const typecheck = await run("pnpm", ["run", "typecheck"], module);
   assert.equal(
@@ -52,7 +52,7 @@ await test("scaffold-lint-rejects", async (t) => {
   writeModuleFile(
     module,
     PROBE,
-    "export function untyped(value) {\n  return value;\n}\n",
+    "export function untyped(value) {\n  return value;\n}\nexport const missing: string = undefined;\n",
   );
   const typecheck = await run("pnpm", ["run", "typecheck"], module);
   assert.notEqual(typecheck.code, 0, "typecheck failed");
@@ -60,6 +60,11 @@ await test("scaffold-lint-rejects", async (t) => {
     typecheck.stdout + typecheck.stderr,
     /implicitly has an .any. type/,
     "typecheck names the implicit any",
+  );
+  assert.match(
+    typecheck.stdout + typecheck.stderr,
+    /Type 'undefined' is not assignable to type 'string'/,
+    "typecheck enforces strictNullChecks",
   );
   writeModuleFile(module, PROBE, "debugger;\nexport {};\n");
   const lint = await run("pnpm", ["run", "lint"], module);

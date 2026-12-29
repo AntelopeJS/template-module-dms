@@ -9,8 +9,6 @@
 		"@antelopejs/dms-frontend": ">=0.16.0 <0.17.0"
 	},
 	"scripts": {
-		"dev": "pnpm --dir .. frontend:dev",
-		"build": "pnpm --dir .. frontend:build",
 		"format": "prettier --write .",
 		"lint": "prettier --check . && node --input-type=module -e \"import { assertDmsComponents } from '@antelopejs/dms/checks/dms-components'; await assertDmsComponents({ layer: '.', sources: ['../src'] });\"",
 		"test": "vitest run"
